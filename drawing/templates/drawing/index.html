@@ -1,0 +1,41 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Canvas Studio - Drawing App</title>
+  <link rel="stylesheet" href="{% static 'drawing/style.css' %}">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-icon">✎</span><div><h1>Canvas Studio</h1><p>Your little creative space</p></div></div>
+    <button id="saveBtn" class="save-btn">↓ &nbsp; Save drawing</button>
+  </header>
+
+  <main class="app-layout">
+    <aside class="toolbar">
+      <h2>TOOLS</h2>
+      <button class="tool active" data-tool="pen"><span>✎</span> Pencil</button>
+      <button class="tool" data-tool="eraser"><span>▱</span> Eraser</button>
+      <div class="divider"></div>
+      <label class="control-label" for="colorPicker">COLOR</label>
+      <input id="colorPicker" type="color" value="#263b80">
+      <div class="divider"></div>
+      <label class="control-label" for="sizeSlider">BRUSH SIZE <b id="sizeValue">5 px</b></label>
+      <input id="sizeSlider" type="range" min="1" max="40" value="5">
+      <div class="divider"></div>
+      <button id="undoBtn" class="action-btn">↶ &nbsp; Undo</button>
+      <button id="clearBtn" class="action-btn danger">⌫ &nbsp; Clear canvas</button>
+      <p class="tip">TIP<br>Choose a tool and draw by dragging your mouse or finger on the canvas.</p>
+    </aside>
+
+    <section class="workspace">
+      <div class="canvas-heading"><div><h2>Untitled artwork</h2><p>Let your imagination flow.</p></div><span class="status"><i></i> Ready to draw</span></div>
+      <div class="canvas-wrap"><canvas id="drawingCanvas"></canvas></div>
+      <div class="bottom-note"><span>✦ &nbsp; Made for creativity</span><span>HTML Canvas · CSS · JavaScript · Django</span></div>
+    </section>
+  </main>
+  <script src="{% static 'drawing/app.js' %}"></script>
+</body>
+</html>
